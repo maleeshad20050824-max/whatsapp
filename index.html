@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Contact Form</title>
+  </head>
+  <body>
+    <h2>Contact Form</h2>
+
+    <form
+      onsubmit="
+        sendToWhatsApp();
+        return false;
+      "
+    >
+      <input
+        type="text"
+        id="name"
+        placeholder="Your Name"
+        required
+      /><br /><br />
+      <input
+        type="text"
+        id="phone"
+        placeholder="Your Phone"
+        required
+      /><br /><br />
+      <textarea id="message" placeholder="Message"></textarea><br /><br />
+
+      <button type="submit">Send</button>
+    </form>
+
+    <script>
+      function sendToWhatsApp() {
+        let name = document.getElementById("name").value;
+        let phone = document.getElementById("phone").value;
+        let message = document.getElementById("message").value;
+
+        let adminNumber = "947XXXXXXXX"; // Your WhatsApp number (with country code)
+
+        let text = `New Form Submission:%0AName: ${name}%0APhone: ${phone}%0AMessage: ${message}`;
+
+        let url = `https://wa.me/${adminNumber}?text=${text}`;
+
+        window.open(url, "_blank");
+      }
+    </script>
+  </body>
+</html>
